@@ -2,6 +2,15 @@
 function setupCooking(article) {
   const sections = article.querySelectorAll('[data-section]');
   const reset = article.querySelector('#clear-progress');
+  const less = article.querySelector('#less');
+  const more = article.querySelector('#more');
+  const original = article.querySelector('#original');
+  const count = article.querySelector('#serving-count');
+  const copy = article.querySelector('#copy-link');
+  const copyLabel = copy.querySelector('span');
+  const manual = article.querySelector('#manual-copy');
+  const urlField = article.querySelector('#share-url');
+  let copyTimeout;
   const saved = new Map();
   let key;
 
@@ -45,7 +54,7 @@ function setupCooking(article) {
     };
   }
 
-  article.addEventListener('change', saveChecks);
+  article.querySelector('.columns').addEventListener('change', saveChecks);
   reset.onclick = () => {
     if (!confirm('Clear all checked ingredients and steps for this recipe?')) return;
     for (const box of article.querySelectorAll(':checked')) box.checked = false;
@@ -75,17 +84,68 @@ function setupCooking(article) {
     }));
   }
 
-  return function render(name, recipe) {
+  function clearCopyStatus() {
+    clearTimeout(copyTimeout);
+    manual.hidden = true;
+    copyLabel.textContent = 'Copy link';
+  }
+
+  copy.onclick = async () => {
+    clearCopyStatus();
+    const currentHash = location.hash;
+    const {name, servings} = readRecipeHash(currentHash);
+    const url = new URL(location.href);
+    url.search = '';
+    url.hash = recipeHash(name, servings);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (currentHash !== location.hash) return;
+      copyLabel.textContent = 'Copied!';
+      copyTimeout = setTimeout(clearCopyStatus, 2200);
+    } catch {
+      if (currentHash !== location.hash) return;
+      manual.hidden = false;
+      urlField.value = url.href;
+      urlField.focus();
+      urlField.select();
+    }
+  };
+  urlField.onclick = () => urlField.select();
+
+  return function render(name, recipe, servings) {
     key = 'krans:checklist:' + name;
-    const checked = loadChecks();
     article.querySelector('h1').textContent = name;
     article.querySelector('strong').textContent = recipe.category;
     article.querySelector('img').src = 'img/dishes/' + recipe.image;
     article.querySelector('#cook-time').textContent = recipe.cookTime;
     article.querySelector('#finish').textContent = recipe.finish || '';
-    renderList(article.querySelector('ul'), recipe.ingredients, checked);
-    renderList(article.querySelector('ol'), recipe.instructions, checked);
-    updateProgress();
+
+    function showPortions() {
+      clearCopyStatus();
+      less.disabled = servings <= 1;
+      more.disabled = servings >= maxServings;
+      count.textContent = servings + (servings === 1 ? ' serving' : ' servings');
+      original.disabled = servings === recipe.servings;
+      original.textContent = (original.disabled ? 'Estimated yield' : 'Restore original estimate')
+        + ' · ' + recipe.servings + ' servings';
+      const checked = loadChecks();
+      const portions = portionsFor(recipe, servings);
+      renderList(article.querySelector('ul'), portions.ingredients, checked);
+      renderList(article.querySelector('ol'), portions.instructions, checked);
+      updateProgress();
+    }
+
+    function changeServings(next) {
+      servings = next;
+      // Back should return to the list, skipping intermediate serving counts.
+      history.replaceState(history.state, '', recipeHash(name, servings));
+      showPortions();
+    }
+
+    less.onclick = () => changeServings(servings - 1);
+    more.onclick = () => changeServings(servings + 1);
+    original.onclick = () => changeServings(recipe.servings);
+    showPortions();
   };
 }
 

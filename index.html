@@ -6,10 +6,11 @@
   <title>Krans Krock-Pot</title>
   <link rel="icon" href="img/crockpot-icon.png">
   <!-- Bump the version of each changed file when deploying to GitHub Pages. -->
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="recipeData.js?v=3"></script>
-  <script defer src="cooking.js?v=3"></script>
-  <script defer src="script.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="recipeData.js?v=4"></script>
+  <script defer src="portions.js?v=4"></script>
+  <script defer src="cooking.js?v=4"></script>
+  <script defer src="script.js?v=4"></script>
 </head>
 <body>
   <header>
@@ -62,6 +63,24 @@
           <div><b id="cook-time"></b><span id="finish"></span></div>
         </div>
         <img alt="">
+      </div>
+      <div class="portions">
+        <div class="serving-picker" role="group" aria-label="Servings">
+          <button id="less" aria-label="Decrease servings">−</button>
+          <output id="serving-count"></output>
+          <button id="more" aria-label="Increase servings">+</button>
+        </div>
+        <button id="copy-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/>
+          </svg>
+          <span aria-live="polite">Copy link</span>
+        </button>
+        <button id="original"></button>
+      </div>
+      <div id="manual-copy" hidden>
+        <label for="share-url">Select and copy this link</label>
+        <input type="text" id="share-url" readonly>
       </div>
       <nav class="progress" aria-label="Recipe progress">
         <button data-section="ingredients">Ingredients <span></span></button>
