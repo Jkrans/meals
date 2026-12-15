@@ -1,6 +1,6 @@
 const select = selector => document.querySelector(selector);
 const names = Object.keys(recipes);
-const search = select('input');
+const search = select('input[type=search]');
 const cards = select('#cards');
 const article = select('article');
 const siteTitle = document.title;
@@ -62,15 +62,11 @@ select('#random').onclick = () => {
   location.hash = encodeURIComponent(choices[Math.floor(Math.random() * choices.length)]);
 };
 
-function fillList(selector, lines) {
-  select(selector).replaceChildren(...lines.map(line => {
-    const item = document.createElement('li');
-    item.textContent = line;
-    return item;
-  }));
-}
+const renderRecipe = setupCooking(article);
+const stopWakeLock = setupWakeLock();
 
 function route() {
+  stopWakeLock();
   const name = names.find(key => encodeURIComponent(key) === location.hash.slice(1));
   if (name && article.hidden) scrollPosition = window.scrollY;
   select('#home').hidden = Boolean(name);
@@ -81,9 +77,7 @@ function route() {
     window.scrollTo(0, scrollPosition);
     return;
   }
-  select('article h1').textContent = name;
-  fillList('ul', recipes[name].ingredients);
-  fillList('ol', recipes[name].instructions);
+  renderRecipe(name, recipes[name]);
   select('article h1').focus();
   window.scrollTo(0, 0);
 }

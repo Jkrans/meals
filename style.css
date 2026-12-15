@@ -23,7 +23,7 @@ button {
 button:hover { background: #ebefe4 }
 button[aria-pressed=true], #random { background: #214d3c; color: white; border-color: transparent }
 #random:hover { background: #133529 }
-header, .brand, #random, label, .hero, .toolbar, #filters {
+header, .brand, #random, .hero label, .hero, .toolbar, #filters {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -54,15 +54,15 @@ strong {
 h1, h2 { font-family: Georgia, serif }
 h1 { font-size: clamp(36px,5.1vw,70px); margin: 10px 0 26px; letter-spacing: -.055em }
 em { color: #b94c29 }
-label {
+.hero label {
   background: white;
   padding: 0 18px;
   border-radius: 14px;
   max-width: 480px;
   box-shadow: 0 2px 6px #29453210;
 }
-label:focus-within { outline: 2px solid #214d3c }
-input { flex: 1; min-width: 0; height: 54px; border: none; outline: none; background: transparent }
+.hero label:focus-within { outline: 2px solid #214d3c }
+.hero input { flex: 1; min-width: 0; height: 54px; border: none; outline: none; background: transparent }
 .toolbar { margin: 30px 0 22px }
 #filters { flex-wrap: wrap }
 #count, small { color: #59655d; font-size: 14px }
@@ -81,12 +81,6 @@ input { flex: 1; min-width: 0; height: 54px; border: none; outline: none; backgr
 .card strong { font-size: 11px }
 .card h2 { font-size: 23px; letter-spacing: -.03em; margin: 8px 0 16px }
 small { margin-top: auto; white-space: pre-wrap }
-article { padding-top: 24px; border-top: 1px solid #ced3c5 }
-article a { text-decoration: underline }
-article h1 { margin-top: 32px; outline: none }
-.columns { display: grid; grid-template-columns: 2fr 3fr; gap: 6%; font-size: 18px; line-height: 1.6 }
-ul, ol { padding-left: 24px }
-li { margin-bottom: 12px }
 @media(max-width: 970px) {
   #cards { grid-template-columns: repeat(3,1fr); gap: 16px }
   .hero { padding: 28px 4% }
@@ -103,8 +97,8 @@ li { margin-bottom: 12px }
   .hero strong { font-size: 10px }
   .hero h1 { line-height: 1; margin-bottom: 18px }
   em { display: block }
-  label { padding: 0 10px; gap: 6px }
-  input { height: 48px }
+  .hero label { padding: 0 10px; gap: 6px }
+  .hero input { height: 48px }
   .toolbar { flex-wrap: wrap; margin: 20px 0 12px }
   #filters { gap: 5px }
   #cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
@@ -112,10 +106,222 @@ li { margin-bottom: 12px }
   .card h2 { font-size: 18px; overflow-wrap: anywhere }
   .card img { aspect-ratio: 1.25 }
   small { font-size: 12px; white-space: normal }
-  .columns { display: block }
 }
 @media(max-width: 370px) {
   #cards { grid-template-columns: 1fr }
   #random svg { display: none }
   button { padding: 0 7px }
+}
+
+/* Recipe overview */
+.recipe-actions, .recipe-actions a, #awake, .schedule, .progress, .progress button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.recipe-actions {
+  border-top: 1px solid #dfe2d3;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 15px;
+  font-weight: bold;
+}
+.recipe-actions a { min-height: 44px }
+.recipe-actions a:hover { text-decoration: underline }
+article button { border: none; border-radius: 8px; padding: 0 6px }
+article svg { width: 18px; flex: none }
+#awake span {
+  background: #758177;
+  padding: 3px;
+  width: 38px;
+  border-radius: 16px;
+}
+#awake span::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+}
+#awake[aria-checked=true] span { background: #214d3c }
+#awake[aria-checked=true] span::before { margin-left: auto }
+#wake-message { color: #92391f; margin: 0 0 14px }
+#wake-message:empty { display: none }
+.recipe-hero {
+  position: relative;
+  background: #e8eddb;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 232px;
+  padding-left: 5%;
+  column-gap: 4%;
+}
+.recipe-hero img {
+  position: absolute;
+  inset: 0;
+  grid-area: 1 / 2 / 4 / 3;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.recipe-hero > :not(img) { grid-column: 1 }
+.recipe-hero strong { align-self: end; padding-top: 28px }
+.recipe-hero h1 {
+  font-size: clamp(36px, 4.8vw, 62px);
+  line-height: 1.04;
+  margin: 12px 0 20px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.schedule { align-self: start; align-items: start; padding-bottom: 28px; line-height: 1.4 }
+.schedule svg { color: #a23e20; margin-top: 2px; width: 20px }
+.schedule span { display: block; font-size: 15px }
+
+/* The two progress controls also jump between lists on long recipes. */
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fcfaf4;
+  gap: 28px;
+  padding: 14px 0 16px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #dfe2d3;
+}
+.progress [data-section] {
+  flex: 1;
+  padding: 0 0 6px;
+  justify-content: space-between;
+  border-radius: 0;
+  position: relative;
+}
+.progress [data-section]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #367556 var(--done), #e2e5d8 var(--done));
+}
+.progress span { font-size: 14px; font-weight: normal; font-variant-numeric: tabular-nums }
+#clear-progress { color: #a23e20 }
+#clear-progress:disabled { color: #727569; background: transparent; cursor: default }
+.columns {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: start;
+  gap: 5%;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.columns section { scroll-margin-top: 88px; padding-top: 24px }
+#ingredients {
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid #e9e6dc;
+}
+.columns h2 { margin: 0 0 12px; font-size: 32px; letter-spacing: -.035em; outline: none }
+.columns ul, .columns ol { margin: 0; padding: 0; list-style: none }
+.columns li + li { border-top: 1px solid #e7e8df }
+.columns label {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+  padding: 13px 0;
+  overflow-wrap: anywhere;
+}
+#steps label { padding: 18px 0; gap: 18px }
+.columns input {
+  position: absolute;
+  opacity: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+.marker {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  margin-top: 2px;
+  border-radius: 7px;
+  border: 1.5px solid #87968a;
+}
+#steps .marker {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  margin-top: -3px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #973c1f;
+  background: #f8e3d5;
+  border: none;
+}
+.columns input:focus-visible + .marker { outline: 3px solid #b94c29; outline-offset: 3px }
+.columns input:checked + .marker, #steps input:checked + .marker {
+  background: #276047;
+  border: none;
+  font-size: 0;
+}
+input:checked + .marker::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.columns input:checked ~ span:last-child { color: #637267 }
+#ingredients input:checked ~ span:last-child { text-decoration: line-through }
+@media(max-width: 800px) {
+  .columns { display: block; font-size: 17px }
+  .columns h2 { font-size: 28px }
+  #ingredients { padding: 16px 18px }
+  .progress { gap: 16px }
+}
+@media(max-width: 600px) {
+  .recipe-actions { padding: 2px 0 6px; font-size: 14px }
+  .recipe-actions a, #awake { padding: 0; gap: 6px }
+  .recipe-hero {
+    padding: 20px;
+    min-height: 0;
+    grid-template-rows: auto auto auto;
+    grid-template-columns: minmax(0, 1fr) 32%;
+    border-radius: 18px;
+  }
+  .recipe-hero img {
+    position: static;
+    aspect-ratio: 1;
+    height: auto;
+    border-radius: 14px;
+  }
+  .recipe-hero strong { padding: 0; align-self: start; font-size: 11px }
+  .recipe-hero h1 { font-size: clamp(26px, 8.4vw, 38px); margin: 8px 0 0; align-self: start }
+  .schedule { padding: 0; margin-top: 12px; font-size: 15px }
+  .schedule div { min-width: 0 }
+  .recipe-hero:has(#finish:not(:empty)) img { grid-row: 1 / 3 }
+  .recipe-hero:has(#finish:not(:empty)) .schedule { grid-column: 1 / -1 }
+  .progress { gap: 13px; padding: 8px 0 12px; margin-bottom: 10px }
+  .progress button { gap: 5px; font-size: 14px; padding: 0 }
+  .progress span { font-size: 12px }
+  #steps label { gap: 12px }
+  .columns section { scroll-margin-top: 70px }
+}
+@media(max-width: 380px) {
+  #awake svg, #clear-progress svg { display: none }
+  .recipe-hero { padding: 14px }
+  .progress { gap: 10px }
+  .progress button { font-size: 13px }
 }
