@@ -4,6 +4,8 @@ let recipes = {
     "Hot Potato Soup": {
         category: "Soup",
         image: "hot-potato-soup.webp",
+        cookTime: "8+ hr on low",
+        finish: "Then 30 min with the cream cheese",
         ingredients: [
             "1 (30 oz.) bag frozen hash-brown potatoes (I used cubed)",
             "2 (14 oz.) cans chicken broth (see Note)",
@@ -23,6 +25,8 @@ let recipes = {
     "Christar's Tortellini and Sausage": {
         category: "Pasta",
         image: "christars-tortellini-and-sausage.webp",
+        cookTime: "3 hr on low",
+        finish: "Then 1 hr with the tortellini",
         ingredients: [
             "20 oz tortellini",
             "1 lb Italiian ground sausage",
@@ -41,6 +45,8 @@ let recipes = {
     "Taco Pasta": {
         category: "Pasta",
         image: "taco-pasta.webp",
+        cookTime: "5–6 hr on low or 2–3 hr on high",
+        finish: "Then 10–20 min on high",
         ingredients: [
             "1 pound lean ground beef",
             "salt and pepper",
@@ -64,6 +70,7 @@ let recipes = {
     "Mac and Cheese": {
         category: "Pasta",
         image: "mac-and-cheese.webp",
+        cookTime: "2–3 hr on low",
         ingredients: [
             "2 1/2 c milk",
             "12 oz evaporated milk",
@@ -85,6 +92,7 @@ let recipes = {
     "Cheeseburger Macaroni Casserole": {
         category: "Pasta",
         image: "cheeseburger-macaroni-casserole.webp",
+        cookTime: "4–6 hr on low",
         ingredients: [
             "1 pound macaroni uncooked (BUT it IS better if you cooked it a couple minutes)",
             "3 cups milk",
@@ -112,6 +120,7 @@ let recipes = {
     "Baked Ziti": {
         category: "Pasta",
         image: "baked-ziti.webp",
+        cookTime: "2–3 hr on high",
         ingredients: [
             "2 (25 ounce) jars of pasta sauce",
             "15 oz tomato sauce",
@@ -147,6 +156,7 @@ let recipes = {
     "Cheesy Spaghetti": {
         category: "Pasta",
         image: "cheesy-spaghetti.webp",
+        cookTime: "4–6 hr on low",
         ingredients: [
             "2 lbs ground beef",
             "1 tsp garlic - minced",
@@ -177,6 +187,8 @@ let recipes = {
     "Chicken Enchilada Casserole": {
         category: "Chicken",
         image: "chicken-enchilada-casserole.webp",
+        cookTime: "8 hr on low or 4 hr on high",
+        finish: "Then 40–60 min on low",
         ingredients: [
             "1.5 lbs. boneless skinless raw chicken breasts",
             "28 oz. can Red Enchilada Sauce I use El Pato Brand",
@@ -200,6 +212,7 @@ let recipes = {
     "Cheesy Chicken, Bacon, Tater Tot Bake": {
         category: "Chicken",
         image: "cheesy-chicken-bacon-tater-tot-bake.webp",
+        cookTime: "3 hr on high",
         ingredients: [
             "One 32 ounce bag frozen tater tots",
             "6 slices thick-cut bacon",
@@ -215,7 +228,6 @@ let recipes = {
             "Cook bacon in a large skillet over medium heat until crispy. Remove to a paper towel lined plate to drain. Once bacon cools, crumble it into small pieces, and set it aside.",
             "Coat the inside of your crock pot with non-stick cooking spray.",
             "Dump half the frozen tater tots into the crock pot, and spread into an even layer. Top tots with 1/3 of the cheese and 1/2 the crumbled bacon.",
-            "Dump half the frozen tater tots into the crock pot, and spread into an even layer. Top tots with 1/3 of the cheese and 1/2 the crumbled bacon.",
             "Place uncooked chicken on top of the tater tot layer. Sprinkle chicken with salt, pepper, garlic powder, and onion powder. Top chicken with 1/3 of the cheese.",
             "Spread remaining tater tots over the chicken layer. Top with remaining bacon and cheese. Pour milk over the top of the dish.",
             "Cover your crock pot and cook on HIGH on 3 hours, or until chicken is no longer pink in the center. Serve warm."
@@ -224,6 +236,8 @@ let recipes = {
     "Queso Chicken Tacos": {
         category: "Chicken",
         image: "queso-chicken-tacos.webp",
+        cookTime: "6–8 hr on low or 4–6 hr on high",
+        finish: "Then 20 min on low",
         ingredients: [
             "2  pounds boneless skinless chicken breasts",
             "1 packet (1 ounce) of your favorite taco seasoning or use homemade",
@@ -246,6 +260,8 @@ let recipes = {
     "Cheesy Chicken Penne": {
         category: "Chicken",
         image: "cheesy-chicken-penne.webp",
+        cookTime: "6 hr on low",
+        finish: "Then 20 min on low with the pasta",
         ingredients: [
             "1.5 lbs. boneless skinless chicken breasts",
             "2 10.5-oz cans cream of chicken soup (don't add water)",
@@ -275,6 +291,8 @@ let recipes = {
     "Chicken Burrito Bowl": {
         category: "Chicken",
         image: "chicken-burrito-bowl.webp",
+        cookTime: "About 4 hr on low",
+        finish: "Then 30–45 min on high for the rice",
         ingredients: [
             "1 pound boneless skinless chicken breasts about 2 large breasts",
             "2 tablespoons of olive oil",
@@ -303,6 +321,8 @@ let recipes = {
     "BBQ Chicken": {
         category: "Chicken",
         image: "bbq-chicken.webp",
+        cookTime: "3–4 hr on high",
+        finish: "Allow 10–15 min more if shredding",
         ingredients: [
             "2 lbs boneless, skinless  chicken breasts",
             "1 cup  BBQ sauce",
@@ -322,6 +342,8 @@ let recipes = {
     "Chicken Alfredo Tortellini": {
         category: "Chicken",
         image: "chicken-alfredo-tortellini.webp",
+        cookTime: "6 hr on low or 4 hr on high",
+        finish: "Add the sauce and tortellini 1 hr before serving",
         ingredients: [
             "2 medium-large chicken breasts",
             "3-4 cups refrigerated cheese tortellini",
@@ -337,6 +359,7 @@ let recipes = {
     "Zesty Italian Chicken": {
         category: "Chicken",
         image: "zesty-italian-chicken.webp",
+        cookTime: "6–8 hr on low",
         ingredients: [
             "4 boneless chicken breasts frozen is fine",
             "10.5 oz cream of chicken soup",
@@ -356,6 +379,7 @@ let recipes = {
     "Creamy Ranch Chicken and Potatoes": {
         category: "Chicken",
         image: "creamy-ranch-chicken-and-potatoes.webp",
+        cookTime: "7–8 hr on low or 4–5 hr on high",
         ingredients: [
             "4 boneless, skinless chicken breasts",
             "6 medium Russet or Yukon Gold potatoes, not peeled, cut into chunks",
@@ -378,6 +402,8 @@ let recipes = {
     "Pesto Mozzarella Chicken Pasta": {
         category: "Chicken",
         image: "pesto-mozzarella-chicken-pasta.webp",
+        cookTime: "5–6 hr on low",
+        finish: "Then about 15 min to melt the cheese",
         ingredients: [
             "1 1/2 lbs. chicken breasts",
             "1/2 tsp. salt",
@@ -402,6 +428,7 @@ let recipes = {
     "Chicken Bacon Ranch": {
         category: "Chicken",
         image: "chicken-bacon-ranch.webp",
+        cookTime: "7–8 hr on low or 3–4 hr on high",
         ingredients: [
             "3 chicken breasts boneless skinless",
             "16 ounces cream cheese 2 boxes",
@@ -420,6 +447,7 @@ let recipes = {
     "Chili Cheese Casserole": {
         category: "Other",
         image: "chili-cheese-casserole.webp",
+        cookTime: "2 hr on high",
         ingredients: [
             "9 1/4 oz. bag fritos",
             "30 oz. Nalley Original Chili",
@@ -436,6 +464,7 @@ let recipes = {
     "Sausage and Peppers": {
         category: "Other",
         image: "sausage-and-peppers.webp",
+        cookTime: "6–8 hr on low or 3–4 hr on high",
         ingredients: [
             "2 Pounds Italian Sausage Links",
             "3 Bell Peppers, I use a mix of red and green Seeded and sliced into strips",

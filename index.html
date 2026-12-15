@@ -6,9 +6,10 @@
   <title>Krans Krock-Pot</title>
   <link rel="icon" href="img/crockpot-icon.png">
   <!-- Bump the version of each changed file when deploying to GitHub Pages. -->
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="recipeData.js?v=2"></script>
-  <script defer src="script.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="recipeData.js?v=3"></script>
+  <script defer src="cooking.js?v=3"></script>
+  <script defer src="script.js?v=3"></script>
 </head>
 <body>
   <header>
@@ -36,11 +37,49 @@
       <button id="reset" hidden>Clear search and filters</button>
     </section>
     <article hidden>
-      <a href="#">← Back to recipes</a>
-      <h1 tabindex="-1"></h1>
+      <div class="recipe-actions">
+        <a href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+          All recipes
+        </a>
+        <button id="awake" role="switch" aria-checked="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>
+          </svg>
+          Keep screen awake
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <p id="wake-message" role="status"></p>
+      <div class="recipe-hero">
+        <strong></strong>
+        <h1 tabindex="-1"></h1>
+        <div class="schedule">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>
+          </svg>
+          <div><b id="cook-time"></b><span id="finish"></span></div>
+        </div>
+        <img alt="">
+      </div>
+      <nav class="progress" aria-label="Recipe progress">
+        <button data-section="ingredients">Ingredients <span></span></button>
+        <button data-section="steps">Steps <span></span></button>
+        <button id="clear-progress" disabled aria-label="Reset recipe progress">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          Reset
+        </button>
+      </nav>
       <div class="columns">
-        <section><h2>Ingredients</h2><ul></ul></section>
-        <section><h2>Instructions</h2><ol></ol></section>
+        <section id="ingredients">
+          <h2 tabindex="-1">Ingredients</h2>
+          <ul></ul>
+        </section>
+        <section id="steps">
+          <h2 tabindex="-1">Instructions</h2>
+          <ol></ol>
+        </section>
       </div>
     </article>
   </main>
