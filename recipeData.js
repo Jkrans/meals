@@ -2,6 +2,8 @@
 // Recipe objects
 let recipes = {
     "Hot Potato Soup": {
+        category: "Soup",
+        image: "hot-potato-soup.webp",
         ingredients: [
             "1 (30 oz.) bag frozen hash-brown potatoes (I used cubed)",
             "2 (14 oz.) cans chicken broth (see Note)",
@@ -19,6 +21,8 @@ let recipes = {
         ]
     },
     "Christar's Tortellini and Sausage": {
+        category: "Pasta",
+        image: "christars-tortellini-and-sausage.webp",
         ingredients: [
             "20 oz tortellini",
             "1 lb Italiian ground sausage",
@@ -35,6 +39,8 @@ let recipes = {
         ]
     },
     "Taco Pasta": {
+        category: "Pasta",
+        image: "taco-pasta.webp",
         ingredients: [
             "1 pound lean ground beef",
             "salt and pepper",
@@ -43,7 +49,7 @@ let recipes = {
             "1 cup jarred salsa I used mild",
             "15 ounce can corn drained",
             "3 tablespoons taco seasoning",
-            "2 ½ cups water or low sodium chicken broth I used one</br> 14.5 ounce can chicken broth plus enough water to total 2 ½ cups",
+            "2 ½ cups water or low sodium chicken broth I used one 14.5 ounce can chicken broth plus enough water to total 2 ½ cups",
             "12 ounces shell pasta shapes whole grain or white",
             "1 cup shredded cheddar cheese",
         ],
@@ -56,6 +62,8 @@ let recipes = {
         ]
     },
     "Mac and Cheese": {
+        category: "Pasta",
+        image: "mac-and-cheese.webp",
         ingredients: [
             "2 1/2 c milk",
             "12 oz evaporated milk",
@@ -75,6 +83,8 @@ let recipes = {
         ]
     },
     "Cheeseburger Macaroni Casserole": {
+        category: "Pasta",
+        image: "cheeseburger-macaroni-casserole.webp",
         ingredients: [
             "1 pound macaroni uncooked (BUT it IS better if you cooked it a couple minutes)",
             "3 cups milk",
@@ -100,6 +110,8 @@ let recipes = {
         ]
     },
     "Baked Ziti": {
+        category: "Pasta",
+        image: "baked-ziti.webp",
         ingredients: [
             "2 (25 ounce) jars of pasta sauce",
             "15 oz tomato sauce",
@@ -133,6 +145,8 @@ let recipes = {
         ]
     },
     "Cheesy Spaghetti": {
+        category: "Pasta",
+        image: "cheesy-spaghetti.webp",
         ingredients: [
             "2 lbs ground beef",
             "1 tsp garlic - minced",
@@ -161,6 +175,8 @@ let recipes = {
         ]
     },
     "Chicken Enchilada Casserole": {
+        category: "Chicken",
+        image: "chicken-enchilada-casserole.webp",
         ingredients: [
             "1.5 lbs. boneless skinless raw chicken breasts",
             "28 oz. can Red Enchilada Sauce I use El Pato Brand",
@@ -182,6 +198,8 @@ let recipes = {
         ]
     },
     "Cheesy Chicken, Bacon, Tater Tot Bake": {
+        category: "Chicken",
+        image: "cheesy-chicken-bacon-tater-tot-bake.webp",
         ingredients: [
             "One 32 ounce bag frozen tater tots",
             "6 slices thick-cut bacon",
@@ -204,6 +222,8 @@ let recipes = {
         ]
     },
     "Queso Chicken Tacos": {
+        category: "Chicken",
+        image: "queso-chicken-tacos.webp",
         ingredients: [
             "2  pounds boneless skinless chicken breasts",
             "1 packet (1 ounce) of your favorite taco seasoning or use homemade",
@@ -224,6 +244,8 @@ let recipes = {
         ]
     },
     "Cheesy Chicken Penne": {
+        category: "Chicken",
+        image: "cheesy-chicken-penne.webp",
         ingredients: [
             "1.5 lbs. boneless skinless chicken breasts",
             "2 10.5-oz cans cream of chicken soup (don't add water)",
@@ -251,6 +273,8 @@ let recipes = {
         ]
     },
     "Chicken Burrito Bowl": {
+        category: "Chicken",
+        image: "chicken-burrito-bowl.webp",
         ingredients: [
             "1 pound boneless skinless chicken breasts about 2 large breasts",
             "2 tablespoons of olive oil",
@@ -277,6 +301,8 @@ let recipes = {
         ]
     },
     "BBQ Chicken": {
+        category: "Chicken",
+        image: "bbq-chicken.webp",
         ingredients: [
             "2 lbs boneless, skinless  chicken breasts",
             "1 cup  BBQ sauce",
@@ -294,6 +320,8 @@ let recipes = {
         ]
     },
     "Chicken Alfredo Tortellini": {
+        category: "Chicken",
+        image: "chicken-alfredo-tortellini.webp",
         ingredients: [
             "2 medium-large chicken breasts",
             "3-4 cups refrigerated cheese tortellini",
@@ -307,6 +335,8 @@ let recipes = {
         ]
     },
     "Zesty Italian Chicken": {
+        category: "Chicken",
+        image: "zesty-italian-chicken.webp",
         ingredients: [
             "4 boneless chicken breasts frozen is fine",
             "10.5 oz cream of chicken soup",
@@ -324,6 +354,8 @@ let recipes = {
         ]
     },
     "Creamy Ranch Chicken and Potatoes": {
+        category: "Chicken",
+        image: "creamy-ranch-chicken-and-potatoes.webp",
         ingredients: [
             "4 boneless, skinless chicken breasts",
             "6 medium Russet or Yukon Gold potatoes, not peeled, cut into chunks",
@@ -344,6 +376,8 @@ let recipes = {
         ]
     },
     "Pesto Mozzarella Chicken Pasta": {
+        category: "Chicken",
+        image: "pesto-mozzarella-chicken-pasta.webp",
         ingredients: [
             "1 1/2 lbs. chicken breasts",
             "1/2 tsp. salt",
@@ -366,6 +400,8 @@ let recipes = {
         ]
     },
     "Chicken Bacon Ranch": {
+        category: "Chicken",
+        image: "chicken-bacon-ranch.webp",
         ingredients: [
             "3 chicken breasts boneless skinless",
             "16 ounces cream cheese 2 boxes",
@@ -382,6 +418,8 @@ let recipes = {
         ]
     },
     "Chili Cheese Casserole": {
+        category: "Other",
+        image: "chili-cheese-casserole.webp",
         ingredients: [
             "9 1/4 oz. bag fritos",
             "30 oz. Nalley Original Chili",
@@ -396,6 +434,8 @@ let recipes = {
         ]
     },
     "Sausage and Peppers": {
+        category: "Other",
+        image: "sausage-and-peppers.webp",
         ingredients: [
             "2 Pounds Italian Sausage Links",
             "3 Bell Peppers, I use a mix of red and green Seeded and sliced into strips",
@@ -411,129 +451,4 @@ let recipes = {
             "If desired, toast the hoagie rolls under the broiler for 1-2 minutes.  Fill each roll with one sausage and desired amount of sauce.  Top with shredded cheese and broil for 1-2 more minutes until cheese is melted.  Serve immediately."
         ]
     },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    },
-    "": {
-        ingredients: [
-
-        ],
-        instructions: [
-
-        ]
-    }
-
-
 };
-
-// how to get the recipe name which is the key in the recipes object. 
-Object.keys(recipes)[0]
-
-/**
- * 
- * @param {The recipe_name should match the key in the recipes object} recipe_name 
- */
-function getRecipe(recipe_name) {
-    document.getElementById("recipeName").innerHTML = recipe_name;
-
-    let recipe = recipes[recipe_name];
-
-    let ingredientList = "";
-    let instructionsList = "";
-
-    for (var i = 0; i < recipe.ingredients.length; i++) {
-        ingredientList += "<li>" + recipe.ingredients[i] + "</li>";
-    }
-
-    for (var i = 0; i < recipe.instructions.length; i++) {
-        instructionsList += "<li>" + recipe.instructions[i] + "</li>";
-    }
-
-    document.getElementById("ingredients").innerHTML = ingredientList;
-    document.getElementById("instructions").innerHTML = instructionsList;
-}
