@@ -7,7 +7,7 @@ const prefix = 'krans-cookbook:' + self.registration.scope + ':';
 const cacheName = prefix + '{{ build }}';
 const home = self.registration.scope;
 const assets = [
-  './', 'manifest.webmanifest', 'img/pot.svg',
+  './', 'manifest.webmanifest?v={{ build }}', 'apple-touch-icon.png', 'img/pot.svg',
   'style.css?v={{ build }}', 'recipeData.js?v={{ build }}', 'portions.js?v={{ build }}',
   'cooking.js?v={{ build }}', 'script.js?v={{ build }}', 'app.js?v={{ build }}',
   // Include future recipes and icons without maintaining a second list.
