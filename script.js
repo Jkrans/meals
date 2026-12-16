@@ -21,12 +21,14 @@ for (const label of new Set(['All', ...names.map(name => recipes[name].category)
 for (const name of names) {
   const recipe = recipes[name];
   const card = select('template').content.firstElementChild.cloneNode(true);
-  card.href = '#' + encodeURIComponent(name);
+  card.href = recipeHash(name);
   card.querySelector('img').src = 'img/dishes/' + recipe.image;
   card.querySelector('strong').textContent = recipe.category;
   card.querySelector('h2').textContent = name;
   card.querySelector('small').textContent =
     recipe.ingredients.length + ' ingredients  ·  ' + recipe.instructions.length + ' steps';
+  card.dataset.search = [name, ...recipe.ingredients.map(item => ingredientText(item, 1))]
+    .join(' ').toLowerCase();
   card.onclick = () => { lastCard = card; };
   cards.append(card);
 }
@@ -36,7 +38,7 @@ function filterCards() {
   let count = 0;
   names.forEach((name, index) => {
     const recipe = recipes[name];
-    const text = [name, ...recipe.ingredients].join(' ').toLowerCase();
+    const text = cards.children[index].dataset.search;
     const match = (category === 'All' || category === recipe.category)
       && terms.every(term => text.includes(term));
     cards.children[index].hidden = !match;
@@ -58,8 +60,9 @@ select('#reset').onclick = () => {
 };
 
 select('#random').onclick = () => {
-  const choices = names.filter(name => encodeURIComponent(name) !== location.hash.slice(1));
-  location.hash = encodeURIComponent(choices[Math.floor(Math.random() * choices.length)]);
+  const current = readRecipeHash(location.hash).name;
+  const choices = names.filter(name => name !== current);
+  location.hash = recipeHash(choices[Math.floor(Math.random() * choices.length)]);
 };
 
 const renderRecipe = setupCooking(article);
@@ -67,7 +70,7 @@ const stopWakeLock = setupWakeLock();
 
 function route() {
   stopWakeLock();
-  const name = names.find(key => encodeURIComponent(key) === location.hash.slice(1));
+  const {name, servings} = readRecipeHash(location.hash);
   if (name && article.hidden) scrollPosition = window.scrollY;
   select('#home').hidden = Boolean(name);
   article.hidden = !name;
@@ -77,7 +80,7 @@ function route() {
     window.scrollTo(0, scrollPosition);
     return;
   }
-  renderRecipe(name, recipes[name]);
+  renderRecipe(name, recipes[name], servings);
   select('article h1').focus();
   window.scrollTo(0, 0);
 }

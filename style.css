@@ -325,3 +325,43 @@ input:checked + .marker::after {
   .progress { gap: 10px }
   .progress button { font-size: 13px }
 }
+
+/* Portion controls and a one-tap link for a grocery list */
+.portions {
+  display: flex;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 18px 0 4px;
+}
+.serving-picker, #copy-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  font-weight: bold;
+  font-size: 15px;
+}
+.serving-picker { background: white; border: 1px solid #ced3c5 }
+.serving-picker button { width: 44px; border-radius: 50%; font-size: 22px }
+.serving-picker button:disabled { color: #8a928d; cursor: default }
+#serving-count { min-width: 92px; text-align: center }
+#copy-link {
+  margin-left: auto;
+  order: 1;
+  background: #214d3c;
+  color: white;
+  padding: 0 16px;
+  gap: 8px;
+  min-width: 124px;
+}
+#copy-link:hover { background: #133529 }
+#original { font-size: 14px; text-decoration: underline; color: #a23e20 }
+#original:disabled { color: #59655d; background: transparent; text-decoration: none; cursor: default }
+#manual-copy { margin-top: 10px }
+#share-url { width: 100%; padding: 10px; margin-top: 6px }
+@media(max-width: 620px) {
+  .portions { flex-wrap: wrap; gap: 2px; padding-top: 14px }
+  #original { order: 2; width: 100%; min-height: 40px; text-align: left; padding: 0 }
+  #copy-link { font-size: 14px; min-width: 108px; padding: 0 10px; gap: 5px }
+  #serving-count { font-size: 14px; min-width: 84px }
+}
