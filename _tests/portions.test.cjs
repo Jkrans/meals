@@ -56,3 +56,36 @@ test('malformed URLs fall back to the recipe yield or homepage', () => {
   }
   for (const hash of ['#missing', '#%', '#constructor']) assert.equal(readRecipeHash(hash).name, undefined);
 });
+
+test('every recipe has a unique title, usable photo, schedule and complete checklist', () => {
+  // A duplicate title in the data file would silently overwrite the first dish.
+  const titles = [...source.matchAll(/^    "(.+)": \{$/gm)];
+  assert.equal(titles.length, Object.keys(recipes).length, 'Duplicate or malformed recipe title');
+  assert.ok(titles.length > 0);
+  const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+  const positive = value => Number.isFinite(value) && value > 0;
+  for (const [name, recipe] of Object.entries(recipes)) {
+    assert.ok(nonempty(name) && nonempty(recipe.category) && nonempty(recipe.cookTime), name);
+    assert.match(recipe.image, /^[\w-]+\.webp$/, name);
+    const photo = readFileSync(join(__dirname, '..', 'img', 'dishes', recipe.image));
+    assert.equal(photo.toString('ascii', 8, 12), 'WEBP', name);
+    assert.ok(recipe.ingredients.length && recipe.instructions.length, name);
+    for (const item of recipe.ingredients) {
+      if (nonempty(item)) continue;
+      const label = name + ' ' + JSON.stringify(item);
+      assert.ok(nonempty(item.unit), label);
+      if (Array.isArray(item.qty)) {
+        assert.equal(item.qty.length, 2, label);
+        assert.ok(item.qty.every(positive) && item.qty[0] <= item.qty[1], label);
+      } else {
+        assert.ok(positive(item.qty), label);
+      }
+      if ('packageOz' in item) assert.ok(positive(item.packageOz) && positive(item.qty), label);
+      if ('equivalent' in item) {
+        assert.ok(positive(item.equivalent.qty) && nonempty(item.equivalent.unit), label);
+      }
+    }
+    const scaled = portionsFor(recipe, 1);
+    assert.ok(scaled.ingredients.every(nonempty) && scaled.instructions.every(nonempty), name);
+  }
+});
