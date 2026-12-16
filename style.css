@@ -130,6 +130,8 @@ small { margin-top: auto; white-space: pre-wrap }
 .recipe-actions a:hover { text-decoration: underline }
 article button { border: none; border-radius: 8px; padding: 0 6px }
 article svg { width: 18px; flex: none }
+#awake { padding: 0 12px; background: transparent }
+#awake[aria-checked=true] { background: #ebefe4 }
 #awake span {
   background: #758177;
   padding: 3px;
@@ -293,7 +295,7 @@ input:checked + .marker::after {
 }
 @media(max-width: 600px) {
   .recipe-actions { padding: 2px 0 6px; font-size: 14px }
-  .recipe-actions a, #awake { padding: 0; gap: 6px }
+  .recipe-actions a, #awake { gap: 6px }
   .recipe-hero {
     padding: 20px;
     min-height: 0;
