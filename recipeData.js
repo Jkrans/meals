@@ -3,6 +3,39 @@
 // Use [min, max] for ranges, packageOz for the weight of ONE package,
 // and plain strings for unmeasured items. Step functions receive a scaled measure.
 let recipes = {
+    "Worst Witch Soup": {
+        category: "Soup",
+        image: "worst-witch-soup.webp",
+        cookTime: "3 hr on high",
+        servings: 8,
+        ingredients: [
+            { qty: 2, unit: "tbsp", item: "olive oil" },
+            { qty: 2, unit: "tsp", item: "salt" },
+            { qty: 1, unit: "tsp", item: "dried oregano" },
+            { qty: 1, unit: "tsp", item: "ground black pepper" },
+            { qty: 1, unit: "lemon", item: ", zest only" },
+            { qty: 2, unit: "tsp", item: "minced garlic" },
+            { qty: 2, unit: "lb", item: "Simple Truth™ Natural Boneless & Skinless Chicken Breast" },
+            { qty: 4, unit: "cup", item: "chicken broth" },
+            { qty: 1, unit: "red bell pepper", item: ", diced" },
+            { qty: 2, unit: "medium zucchini", item: ", diced" },
+            { qty: 1, unit: "can", item: "artichoke hearts, drained and roughly chopped", packageOz: 14 },
+            { qty: 2, unit: "can", item: "garbanzo beans, drained and rinsed", packageOz: 15 },
+            { qty: 8, unit: "oz", item: "cream cheese, cut into pieces" },
+            { qty: 6, unit: "oz", item: "feta cheese crumbles" },
+            { qty: 2, unit: "tbsp", item: "fresh dill, chopped" },
+            { qty: 2, unit: "tbsp", item: "fresh mint, chopped" },
+            "Pita chips, if desired"
+        ],
+        instructions: [
+            "In a small bowl, combine olive oil, salt, oregano, pepper, lemon zest and garlic.",
+            "Season chicken with the oil mixture and place in a 6-quart or larger slow cooker. Add broth, vegetables and beans.",
+            "Cover and cook on high for 3 hours until the chicken reaches an internal temperature of 165°F.",
+            "Remove the chicken, shred it and return it to the slow cooker. Add the cream cheese pieces. Stir to combine and adjust seasoning to taste.",
+            "Serve the soup topped with feta crumbles and fresh herbs. Use pita chips for dipping, if desired.",
+            "Refrigerate leftovers."
+        ]
+    },
     "Hot Potato Soup": {
         category: "Soup",
         image: "hot-potato-soup.webp",
