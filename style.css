@@ -342,7 +342,13 @@ input:checked + .marker::after {
   font-size: 15px;
 }
 .serving-picker { background: white; border: 1px solid #ced3c5 }
-.serving-picker button { width: 44px; border-radius: 50%; font-size: 22px }
+.serving-picker button {
+  width: 44px;
+  border-radius: 50%;
+  font-size: 22px;
+  /* Let quick taps adjust servings while keeping scrolling and pinch zoom. */
+  touch-action: manipulation;
+}
 .serving-picker button:disabled { color: #8a928d; cursor: default }
 #serving-count { min-width: 92px; text-align: center }
 #copy-link {
