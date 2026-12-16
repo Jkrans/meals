@@ -373,3 +373,18 @@ input:checked + .marker::after {
   #copy-link { font-size: 14px; min-width: 108px; padding: 0 10px; gap: 5px }
   #serving-count { font-size: 14px; min-width: 84px }
 }
+
+/* Installation and offline availability */
+#update, footer {
+  margin: 24px 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: #e8eddb;
+  line-height: 1.5;
+  text-align: center;
+}
+#update button { margin: 0 8px; background: #214d3c; color: white }
+footer { font-size: 15px }
+footer summary { cursor: pointer; font-weight: bold; padding: 11px 0 }
+footer p { max-width: 52ch; margin: 12px auto; text-align: left }
+footer:has(#offline-status:empty):has(details[hidden]) { display: none }

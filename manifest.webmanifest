@@ -1,0 +1,16 @@
+{
+  "name": "Krans Krock-Pot",
+  "short_name": "Krock-Pot",
+  "description": "The Krans family slow cooker recipes, with adjustable servings and cooking checklists.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#214d3c",
+  "background_color": "#fcfaf4",
+  "icons": [
+    { "src": "img/icons/pot-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icons/pot-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icons/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
